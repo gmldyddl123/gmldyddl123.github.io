@@ -24,6 +24,9 @@
   .hero .text { position: relative; z-index: 3; max-width: 500px; padding-top: clamp(36px, 5.5vw, 84px); }
   .hero .char { position: absolute; right: 96px; bottom: 5%; height: 76%; z-index: 2; filter: drop-shadow(0 12px 16px rgba(20, 50, 10, 0.2)); }
   .hero .fire { position: absolute; right: 0; bottom: 4%; height: 27%; z-index: 2; filter: drop-shadow(0 8px 10px rgba(120, 50, 0, 0.2)); }
+  /* Spine idles from the loading scene (assets/neko/spine/neko-spine.js); the images stay as layout anchors and the fallback. */
+  .hero .spine-stage { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; filter: drop-shadow(0 12px 16px rgba(20, 50, 10, 0.2)); }
+  .hero.spine-on .char, .hero.spine-on .fire { opacity: 0; }
   .logo { margin: 0; line-height: 1.12; }
   .logo .main { display: block; font-weight: 800; font-size: clamp(2.2rem, 7.4vw, 4.2rem); letter-spacing: 0.02em; color: #f4ffdd;
     text-shadow: 4px 0 0 var(--leaf-dark), -4px 0 0 var(--leaf-dark), 0 4px 0 var(--leaf-dark), 0 -4px 0 var(--leaf-dark),
@@ -66,6 +69,7 @@
   <div class="inner">
     <img class="char" src="/assets/neko/sd-character.webp" alt="ニャン闘家">
     <img class="fire" src="/assets/neko/sd-fire.webp" alt="火の精霊">
+    <canvas class="spine-stage" aria-hidden="true"></canvas>
     <div class="text">
       <h1 class="logo">
         <span class="main">ニャン闘家の<br>育て方</span>
@@ -169,5 +173,7 @@
     })
     .catch(() => {});
 </script>
+<script src="/assets/neko/spine/spine-webgl.min.js" defer></script>
+<script src="/assets/neko/spine/neko-spine.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,132 @@
+character.webp
+	size: 2001, 773
+	filter: Linear, Linear
+	pma: true
+	scale: 0.5
+arm_l_cuff
+	bounds: 1302, 440, 65, 67
+	offsets: 4, 4, 73, 75
+	rotate: 90
+arm_l_lower
+	bounds: 1803, 223, 117, 96
+	offsets: 4, 4, 125, 104
+arm_l_upper
+	bounds: 595, 256, 121, 127
+	offsets: 4, 4, 129, 135
+arm_r_cuff
+	bounds: 1722, 443, 54, 62
+	offsets: 4, 4, 62, 70
+arm_r_lower
+	bounds: 1894, 129, 105, 91
+	offsets: 4, 4, 113, 99
+arm_r_upper
+	bounds: 1803, 321, 121, 110
+	offsets: 4, 4, 129, 118
+boot_back
+	bounds: 718, 260, 178, 123
+	offsets: 4, 4, 186, 131
+boot_front
+	bounds: 1087, 29, 235, 229
+	offsets: 4, 4, 243, 237
+	rotate: 90
+ear_l
+	bounds: 386, 11, 239, 210
+	offsets: 4, 4, 247, 218
+	rotate: 90
+ear_r
+	bounds: 1778, 433, 203, 217
+	offsets: 4, 4, 211, 225
+	rotate: 90
+face
+	bounds: 774, 406, 342, 365
+	offsets: 4, 4, 350, 373
+hair_back
+	bounds: 2, 252, 519, 412
+	offsets: 4, 4, 527, 420
+	rotate: 90
+hair_back_1
+	bounds: 1722, 308, 123, 79
+	offsets: 4, 13, 131, 96
+	rotate: 90
+hair_back_2
+	bounds: 1784, 141, 108, 80
+	offsets: 4, 4, 116, 88
+hair_back_3
+	bounds: 1784, 60, 79, 87
+	offsets: 4, 4, 87, 95
+	rotate: 90
+hair_back_4
+	bounds: 2, 10, 382, 240
+	offsets: 4, 4, 390, 248
+hair_back_5
+	bounds: 539, 253, 54, 130
+	offsets: 4, 4, 62, 138
+hair_cap
+	bounds: 416, 385, 386, 356
+	offsets: 4, 4, 394, 364
+	rotate: 90
+hair_front_1
+	bounds: 1302, 620, 151, 307
+	offsets: 4, 4, 159, 315
+	rotate: 90
+hair_front_2
+	bounds: 898, 261, 114, 143
+	offsets: 4, 4, 122, 151
+hair_front_3
+	bounds: 1502, 9, 87, 274
+	offsets: 4, 4, 95, 282
+hair_front_4
+	bounds: 1591, 13, 270, 191
+	offsets: 4, 4, 278, 199
+	rotate: 90
+hair_front_5
+	bounds: 1784, 638, 133, 208
+	offsets: 4, 4, 141, 216
+	rotate: 90
+hair_front_6
+	bounds: 1318, 7, 182, 276
+	offsets: 4, 4, 190, 284
+hair_front_7
+	bounds: 1623, 286, 97, 145
+	offsets: 4, 4, 105, 153
+hair_side_l
+	bounds: 1118, 440, 182, 331
+	offsets: 4, 4, 190, 339
+hair_side_r
+	bounds: 735, 3, 255, 350
+	offsets: 4, 4, 263, 358
+	rotate: 90
+hand_l
+	bounds: 1873, 45, 82, 83
+	offsets: 4, 4, 90, 91
+	rotate: 90
+hand_r
+	bounds: 1922, 222, 97, 77
+	offsets: 4, 4, 105, 85
+	rotate: 90
+leg_back
+	bounds: 416, 253, 121, 130
+	offsets: 4, 4, 129, 138
+leg_front
+	bounds: 1136, 278, 156, 160
+	offsets: 4, 4, 164, 168
+skirt_green_l
+	bounds: 1014, 266, 138, 120
+	offsets: 4, 4, 146, 128
+	rotate: 90
+skirt_green_r
+	bounds: 598, 2, 252, 135
+	offsets: 4, 4, 260, 143
+	rotate: 90
+skirt_white
+	bounds: 1294, 285, 327, 153
+	offsets: 4, 4, 335, 161
+tail
+	bounds: 1371, 441, 234, 177
+	offsets: 4, 4, 243, 186
+torso
+	bounds: 1623, 572, 153, 199
+	offsets: 4, 4, 161, 207
+waist
+	bounds: 1623, 507, 152, 63
+	offsets: 4, 4, 160, 71

@@ -1,0 +1,20 @@
+fire.webp
+	size: 618, 695
+	filter: Linear, Linear
+	pma: true
+	scale: 0.35
+body
+	bounds: 2, 231, 462, 395
+	offsets: 2, 2, 466, 400
+	rotate: 90
+ear_l
+	bounds: 333, 32, 197, 250
+	offsets: 2, 2, 201, 254
+	rotate: 90
+ear_r
+	bounds: 2, 2, 227, 329
+	offsets: 2, 2, 231, 333
+	rotate: 90
+tail
+	bounds: 399, 385, 217, 308
+	offsets: 2, 2, 221, 312
