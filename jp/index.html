@@ -47,6 +47,16 @@
     .hero .char { height: 270px; right: 64px; bottom: 18px; }
     .hero .fire { height: 108px; right: 0; bottom: 16px; }
   }
+  /* Contact window: shows and copies the address, since a mail link opens nothing (or another app) without a mail app. */
+  .contact-dialog { width: min(420px, calc(100% - 32px)); padding: 24px 22px 20px; border: 3px solid var(--leaf-dark); border-radius: var(--radius); background: var(--card); color: var(--text); box-shadow: 0 6px 0 var(--leaf-dark); text-align: center; font: inherit; }
+  .contact-dialog::backdrop { background: rgba(20, 40, 10, 0.45); }
+  .contact-dialog h2 { margin: 0 0 8px; font-size: 20px; font-weight: 800; color: var(--leaf-dark); }
+  .contact-dialog p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+  .contact-dialog .addr { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; border: 2px dashed var(--leaf); border-radius: 14px; background: var(--leaf-light); }
+  .contact-dialog .addr span { font-size: 17px; font-weight: 800; word-break: break-all; -webkit-user-select: all; user-select: all; }
+  .contact-dialog .btn.small { padding: 6px 14px; font-size: 14px; box-shadow: 0 3px 0 var(--leaf-dark); }
+  .contact-dialog .status { min-height: 1.5em; margin: 10px 0 14px; font-weight: 700; color: var(--mint-dark); }
+  .contact-dialog .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 </style>
 </head>
 <body>
@@ -66,7 +76,7 @@
       <nav class="cta">
         <a class="btn primary" href="/notice/jp/">お知らせ</a>
         <a class="btn" href="/coupon/?lang=ja">シリアルコード</a>
-        <a class="btn" href="mailto:support@tailwindsstudio.com">お問い合わせ</a>
+        <a class="btn" href="mailto:support@tailwindsstudio.com" data-contact>お問い合わせ</a>
       </nav>
     </div>
   </div>
@@ -91,9 +101,51 @@
 </main>
 
 <footer class="site">
-  <a href="/notice/jp/">お知らせ</a>·<a href="/coupon/?lang=ja">シリアルコード</a>·<a href="mailto:support@tailwindsstudio.com">お問い合わせ</a>·<a href="/NekoFighterIdle-Privacy/ja/">プライバシーポリシー</a>
+  <a href="/notice/jp/">お知らせ</a>·<a href="/coupon/?lang=ja">シリアルコード</a>·<a href="mailto:support@tailwindsstudio.com" data-contact>お問い合わせ</a>·<a href="/NekoFighterIdle-Privacy/ja/">プライバシーポリシー</a>
   <div style="margin-top:8px">© TailWindsStudio</div>
 </footer>
+<dialog class="contact-dialog" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">お問い合わせ</h2>
+  <p>下記のアドレスまでメールでお送りください。</p>
+  <div class="addr"><span id="contact-addr">support@tailwindsstudio.com</span><button type="button" class="btn small" id="contact-copy">コピー</button></div>
+  <p class="status" id="contact-status" role="status" aria-live="polite"></p>
+  <div class="actions">
+    <a class="btn primary" href="mailto:support@tailwindsstudio.com">メールアプリで開く</a>
+    <button type="button" class="btn" id="contact-close">閉じる</button>
+  </div>
+</dialog>
+<script>
+  // Contact links open the window above and copy the address; a browser without <dialog> keeps the plain mail link.
+  (function () {
+    const dialog = document.getElementById("contact");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    const addr = document.getElementById("contact-addr");
+    const status = document.getElementById("contact-status");
+    function copy() {
+      const done = () => { status.textContent = "メールアドレスをコピーしました。"; };
+      const fail = () => {
+        const range = document.createRange(); range.selectNodeContents(addr);
+        const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+        status.textContent = "アドレスを選択してコピーしてください。";
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr.textContent.trim()).then(done, fail);
+      else fail();
+    }
+    document.querySelectorAll("a[data-contact]").forEach((link) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      status.textContent = "";
+      dialog.showModal();
+      copy();
+    }));
+    document.getElementById("contact-copy").addEventListener("click", copy);
+    document.getElementById("contact-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+  })();
+</script>
 <script>
   // The newest three posts of the Japanese board (written by the notice maker into posts.json).
   fetch("/notice/jp/posts.json", { cache: "no-cache" })
