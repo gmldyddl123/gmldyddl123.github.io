@@ -1,0 +1,90 @@
+/* Shared look of the game pages on tailwindsstudio.com (landing /jp/, notice boards, coupon page).
+   Colours come from the game's title screen: sky blue, meadow green, the logo's light-green fill with a dark-green
+   outline, and the mint of the in-game notices. Art: /assets/neko/ (sky, clouds, meadow, character, icon). */
+:root {
+  color-scheme: light;
+  --sky: #5ec2f7;
+  --sky-light: #d5f0ff;
+  --leaf: #4f9d2a;
+  --leaf-dark: #2d5d12;
+  --leaf-light: #effcd9;
+  --glow: #b6f36b;
+  --mint: #00a693;
+  --mint-dark: #007a6c;
+  --gold: #e0b03c;
+  --cream: #fbfdf4;
+  --card: #ffffff;
+  --text: #23331c;
+  --muted: #66755d;
+  --line: #e2ebd6;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--sky-light) 0, var(--cream) 340px);
+  color: var(--text);
+  font-family: "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Noto Sans KR", "Apple SD Gothic Neo", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 500;
+}
+a { color: var(--mint-dark); }
+img { max-width: 100%; }
+
+/* Banner strip: sky, drifting clouds, meadow, and the game icon with the page title. */
+.banner { position: relative; overflow: hidden; height: 168px; background: var(--sky) url(/assets/neko/banner.webp) center bottom / cover no-repeat; }
+.banner .cloud { position: absolute; width: 360px; opacity: 0.95; pointer-events: none; animation: drift 60s linear infinite; }
+.banner .cloud.c1 { top: -40px; left: -10%; }
+.banner .cloud.c2 { top: 10px; left: 55%; width: 300px; animation-duration: 80s; animation-delay: -30s; }
+.banner .bar { position: relative; z-index: 2; width: min(820px, calc(100% - 24px)); height: 100%; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+.banner .icon { width: 64px; height: 64px; border-radius: 16px; border: 3px solid #fff; box-shadow: 0 6px 18px rgba(25, 60, 10, 0.25); }
+.banner .name { margin: 0; font-size: clamp(1.15rem, 3.6vw, 1.6rem); font-weight: 800; line-height: 1.3; color: var(--leaf-light); text-decoration: none; text-shadow: 0 2px 0 var(--leaf-dark), 2px 0 0 var(--leaf-dark), -2px 0 0 var(--leaf-dark), 0 -2px 0 var(--leaf-dark), 2px 2px 0 var(--leaf-dark), -2px 2px 0 var(--leaf-dark), 2px -2px 0 var(--leaf-dark), -2px -2px 0 var(--leaf-dark), 0 4px 10px rgba(20, 60, 0, 0.35); }
+.banner .home { margin-left: auto; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--leaf-dark); font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 3px 0 rgba(45, 93, 18, 0.35); }
+
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(40vw); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .banner .cloud, .hero .cloud, .hero .char { animation: none; } }
+
+/* Cards and lists. */
+.wrap { width: min(820px, calc(100% - 24px)); margin: -26px auto 40px; position: relative; z-index: 3; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 14px 36px rgba(35, 70, 20, 0.10); padding: clamp(18px, 4vw, 30px); }
+.card + .card { margin-top: 18px; }
+.card h1, .card h2 { margin: 0 0 12px; font-weight: 800; line-height: 1.4; color: var(--leaf-dark); display: flex; align-items: center; gap: 8px; }
+.card h1 { font-size: clamp(1.25rem, 4vw, 1.65rem); }
+.card h2 { font-size: clamp(1.1rem, 3.4vw, 1.35rem); }
+.paw { width: 1.1em; height: 1.1em; flex: none; fill: var(--leaf); }
+.contact { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.contact a { font-weight: 700; }
+
+.posts { list-style: none; margin: 0; padding: 0; }
+.posts li { border-top: 1px dashed var(--line); }
+.posts li:first-child { border-top: 0; }
+.posts li a { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; padding: 14px 6px; color: var(--text); text-decoration: none; border-radius: 12px; }
+.posts li a:hover { background: var(--leaf-light); }
+.posts .t { font-weight: 700; overflow-wrap: anywhere; }
+.posts .d { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.posts .empty { color: var(--muted); padding: 22px 6px; text-align: center; }
+
+/* Buttons in the game's style: a raised pill with a darker bottom edge. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; border: 2px solid var(--leaf-dark); background: #fff; color: var(--leaf-dark); box-shadow: 0 4px 0 var(--leaf-dark); transition: transform 0.08s, box-shadow 0.08s; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--leaf-dark); }
+.btn.primary { background: linear-gradient(180deg, #19c2ab, var(--mint)); color: #fff; border-color: var(--mint-dark); box-shadow: 0 4px 0 var(--mint-dark); }
+.btn.primary:active { box-shadow: 0 1px 0 var(--mint-dark); }
+.btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+/* Post body. */
+.meta { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+.article { overflow-wrap: anywhere; }
+.article img { height: auto; border-radius: 12px; }
+.article table { border-collapse: collapse; margin: 8px auto; font-size: 14px; }
+.article th, .article td { border: 1px solid #cfe3c0; padding: 6px 12px; text-align: center; }
+.article th { background: var(--leaf); color: #fff; }
+.article tr:nth-child(even) td { background: var(--leaf-light); }
+.back { margin: 26px 0 0; padding-top: 16px; border-top: 1px dashed var(--line); }
+.back a { font-weight: 800; text-decoration: none; }
+
+footer.site { margin-top: 30px; padding: 22px 12px 30px; background: var(--leaf-dark); color: #dcefc9; text-align: center; font-size: 14px; }
+footer.site a { color: #fff; font-weight: 700; text-decoration: none; margin: 0 6px; }

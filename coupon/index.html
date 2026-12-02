@@ -5,85 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿠폰 입력 | 냥투가 키우기</title>
 <meta name="description" content="냥투가 키우기 쿠폰 입력 페이지. 게임의 UID와 쿠폰 번호를 넣으면 보상이 게임 우편함으로 지급됩니다. ニャン闘家の育て方のシリアルコード入力ページ。">
+<link rel="icon" href="/assets/neko/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/assets/neko/site.css">
 <style>
-  :root {
-    color-scheme: light;
-    --background: #f4f6fb;
-    --surface: #ffffff;
-    --text: #202534;
-    --muted: #636b7d;
-    --line: #e1e5ee;
-    --accent: #6750a4;
-    --accent-soft: #f0ebff;
-    --ok: #1f6b3a;
-    --ok-soft: #e9f7ee;
-    --error: #a02525;
-    --error-soft: #fdecec;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-    font-size: 16px;
-    line-height: 1.7;
-    word-break: keep-all;
-  }
-  main {
-    width: min(560px, calc(100% - 32px));
-    margin: 40px auto;
-    padding: clamp(22px, 5vw, 40px);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    box-shadow: 0 12px 40px rgba(38, 43, 61, 0.08);
-  }
-  h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 5vw, 2rem); line-height: 1.35; }
-  .meta { margin: 0 0 24px; color: var(--muted); }
-  ol { margin: 0 0 24px; padding-left: 1.3rem; }
-  label { display: block; margin: 18px 0 6px; font-weight: 700; }
-  input {
-    width: 100%;
-    padding: 12px 14px;
-    font: inherit;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fafbfe;
-  }
-  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: #fff; }
-  button {
-    width: 100%;
-    margin-top: 24px;
-    padding: 14px;
-    font: inherit;
-    font-weight: 700;
-    color: #fff;
-    background: var(--accent);
-    border: 0;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  button:disabled { opacity: 0.6; cursor: default; }
-  .result { display: none; margin-top: 20px; padding: 14px 16px; border-radius: 10px; white-space: pre-line; }
-  .result.ok { display: block; color: var(--ok); background: var(--ok-soft); }
-  .result.error { display: block; color: var(--error); background: var(--error-soft); }
-  .result a { color: inherit; font-weight: 700; }
-  .note { margin-top: 28px; padding: 16px 18px; background: var(--accent-soft); border-radius: 12px; font-size: 0.95rem; }
+  .banner .lang { margin-left: auto; }
+  .banner .lang a { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--leaf-dark); font-weight: 800; font-size: 14px; text-decoration: none; box-shadow: 0 3px 0 rgba(45, 93, 18, 0.35); }
+  .steps { margin: 0 0 8px; padding-left: 1.4rem; }
+  .steps li { margin: 4px 0; }
+  label { display: block; margin: 18px 0 6px; font-weight: 800; color: var(--leaf-dark); }
+  input { width: 100%; padding: 13px 16px; font: inherit; border: 2px solid var(--line); border-radius: 14px; background: #fbfef6; }
+  input:focus { outline: none; border-color: var(--mint); background: #fff; box-shadow: 0 0 0 4px rgba(0, 166, 147, 0.15); }
+  #submit { width: 100%; margin-top: 24px; padding: 14px; font-size: 1.05rem; }
+  .result { display: none; margin-top: 20px; padding: 14px 16px; border-radius: 14px; white-space: pre-line; font-weight: 700; }
+  .result.ok { display: block; color: #1d6b38; background: #e6f8ea; border: 1px solid #bfe8c9; }
+  .result.error { display: block; color: #a02525; background: #fdecec; border: 1px solid #f5c9c9; }
+  .result a { color: inherit; font-weight: 800; }
+  .note { margin-top: 26px; padding: 16px 18px; background: var(--leaf-light); border: 1px solid #d8efbd; border-radius: 16px; font-size: 0.95rem; }
   .note ul { margin: 0; padding-left: 1.2rem; }
-  .lang { float: right; margin-top: 4px; font-size: 0.95rem; }
-  .lang a { color: var(--accent); font-weight: 700; text-decoration: none; }
-  footer { margin-top: 24px; font-size: 0.9rem; color: var(--muted); }
-  footer a { color: var(--accent); }
 </style>
 </head>
 <body>
-<main>
-  <div class="lang"><a id="lang-switch" href="?lang=ja">日本語</a></div>
-  <h1 data-t="heading">쿠폰 입력</h1>
-  <p class="meta" data-t="game">냥투가 키우기</p>
+<header class="banner">
+  <img class="cloud c1" src="/assets/neko/cloud1.webp" alt="">
+  <img class="cloud c2" src="/assets/neko/cloud2.webp" alt="">
+  <div class="bar"><img class="icon" src="/assets/neko/icon-192.png" alt=""><span class="name" data-t="game">냥투가 키우기</span><span class="lang"><a id="lang-switch" href="?lang=ja">日本語</a></span></div>
+</header>
+<main class="wrap">
+<section class="card">
+  <h1><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="15" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="38" cy="16" rx="6" ry="8"/><ellipse cx="49" cy="26" rx="6" ry="8"/></svg><span data-t="heading">쿠폰 입력</span></h1>
 
-  <ol>
+  <ol class="steps">
     <li data-t="step1">게임에서 <b>옵션 → UID 복사</b>를 누릅니다.</li>
     <li data-t="step2">아래에 UID와 쿠폰 번호를 넣고 <b>쿠폰 사용</b>을 누릅니다.</li>
     <li data-t="step3">보상은 게임 <b>우편함</b>으로 지급됩니다.</li>
@@ -96,7 +50,7 @@
     <label for="code" data-t="codeLabel">쿠폰 번호</label>
     <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"
            data-t-placeholder="codeLabel" placeholder="쿠폰 번호">
-    <button id="submit" type="submit" data-t="submit">쿠폰 사용</button>
+    <button id="submit" class="btn primary" type="submit" data-t="submit">쿠폰 사용</button>
   </form>
   <div id="result" class="result" role="status" aria-live="polite"></div>
 
@@ -107,12 +61,11 @@
       <li data-t="note3">한국 서버와 일본 서버의 UID를 모두 쓸 수 있습니다. 서버는 자동으로 찾습니다.</li>
     </ul>
   </div>
-
-  <footer>
-    <a href="https://tailwindsstudio.com/">TailWindsStudio</a> ·
-    <a href="https://tailwindsstudio.com/NekoFighterIdle-Privacy/" data-t="privacy">개인정보처리방침</a>
-  </footer>
+</section>
 </main>
+<footer class="site">
+  <a href="https://tailwindsstudio.com/">TailWindsStudio</a>·<a href="https://tailwindsstudio.com/NekoFighterIdle-Privacy/" data-t="privacy">개인정보처리방침</a>
+</footer>
 <script>
   // BACKND web coupon (console > 쿠폰 > 웹 쿠폰 설정), one per server: each server is its own BACKND project, so
   // each has its own client_app_id. This page sends the same request as the pages BACKND hosts (HOSTED below):

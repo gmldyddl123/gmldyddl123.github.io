@@ -5,33 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neko Fighter Idle · Notices</title>
 <meta name="robots" content="noindex">
-<style>
-  :root { color-scheme: light; --background: #f4f6fb; --surface: #ffffff; --text: #202534; --muted: #636b7d; --line: #e1e5ee; --accent: #009d91; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--background); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; font-size: 16px; line-height: 1.6; }
-  .top { width: min(760px, calc(100% - 24px)); margin: 20px auto 0; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; font-size: 14px; }
-  .top b { font-weight: 700; }
-  .contact { color: var(--muted); }
-  .contact a { color: var(--accent); font-weight: 600; }
-  main { width: min(760px, calc(100% - 24px)); margin: 12px auto 40px; padding: clamp(18px, 4vw, 30px); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 40px rgba(38, 43, 61, 0.08); }
-  h1 { margin: 0 0 12px; font-size: clamp(1.25rem, 4vw, 1.6rem); }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { border-top: 1px solid var(--line); }
-  li:first-child { border-top: 0; }
-  li a { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; padding: 14px 4px; color: var(--text); text-decoration: none; }
-  li a:hover .t { color: var(--accent); }
-  .t { font-weight: 600; overflow-wrap: anywhere; }
-  .d { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .empty { color: var(--muted); padding: 20px 4px; }
-</style>
+<link rel="icon" href="/assets/neko/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/assets/neko/site.css">
 </head>
 <body>
-<header class="top"><b>Neko Fighter Idle · Notices</b><span class="contact">Contact: <a href="mailto:support@tailwindsstudio.com">support@tailwindsstudio.com</a></span></header>
-<main>
-<h1>All notices</h1>
-<ul>
+<header class="banner">
+  <img class="cloud c1" src="/assets/neko/cloud1.webp" alt="">
+  <img class="cloud c2" src="/assets/neko/cloud2.webp" alt="">
+  <div class="bar"><img class="icon" src="/assets/neko/icon-192.png" alt=""><a class="name" href="./">Neko Fighter Idle · Notices</a></div>
+</header>
+<main class="wrap">
+<section class="card">
+<h1><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="15" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="38" cy="16" rx="6" ry="8"/><ellipse cx="49" cy="26" rx="6" ry="8"/></svg>All notices</h1>
+<p class="contact">Contact: <a href="mailto:support@tailwindsstudio.com">support@tailwindsstudio.com</a></p>
+<ul class="posts">
 <li class="empty">No notices yet.</li>
 </ul>
+</section>
 </main>
+<footer class="site">© TailWindsStudio</footer>
+<script>
+  // A region with its own game page gets a home link in the banner (Japan: /jp/).
+  (function () {
+    var homes = { jp: ["/jp/", "ホーム"] };
+    var home = homes[location.pathname.split("/")[2]];
+    if (!home) return;
+    var a = document.createElement("a");
+    a.className = "home"; a.href = home[0]; a.textContent = home[1];
+    document.querySelector(".banner .bar").appendChild(a);
+  })();
+</script>
 </body>
 </html>

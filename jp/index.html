@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ニャン闘家の育て方 : 放置系RPG | 公式サイト</title>
+<meta name="description" content="ネコの武闘家を育てる放置系RPG「ニャン闘家の育て方」の公式サイト。お知らせ、シリアルコード入力、お問い合わせ。">
+<link rel="icon" href="/assets/neko/favicon.png">
+<link rel="apple-touch-icon" href="/assets/neko/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/assets/neko/site.css">
+<style>
+  .hero { position: relative; overflow: hidden; min-height: clamp(460px, 58vw, 640px); background: var(--sky) url(/assets/neko/sky.webp) center top / cover no-repeat; }
+  .hero .cloud { position: absolute; pointer-events: none; animation: drift 70s linear infinite; }
+  .hero .cloud.c1 { width: min(46vw, 520px); top: 4%; left: -8%; }
+  .hero .cloud.c2 { width: min(40vw, 440px); top: 16%; left: 48%; animation-duration: 95s; animation-delay: -40s; }
+  .hero .meadow { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); transform: translateX(-50%); pointer-events: none; }
+  .hero .char { position: absolute; right: max(150px, calc(50% - 420px)); bottom: 3%; height: min(80%, 500px); z-index: 2; filter: drop-shadow(0 14px 18px rgba(20, 50, 10, 0.22)); animation: float 2.6s ease-in-out infinite; }
+  .hero .fire { position: absolute; right: max(20px, calc(50% - 560px)); bottom: 2%; height: min(32%, 200px); z-index: 2; filter: drop-shadow(0 10px 12px rgba(120, 50, 0, 0.22)); animation: hop 1.6s ease-in-out infinite; }
+  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-16px) scale(0.97, 1.03); } 80% { transform: translateY(0) scale(1.04, 0.96); } }
+  @media (prefers-reduced-motion: reduce) { .hero .fire { animation: none; } }
+  .hero .inner { position: relative; z-index: 3; width: min(1040px, calc(100% - 28px)); margin: 0 auto; padding: clamp(30px, 7vw, 86px) 0 150px; }
+  .hero .text { max-width: 560px; }
+  .logo { margin: 0; line-height: 1.12; }
+  .logo .main { display: block; font-weight: 800; font-size: clamp(2.2rem, 7.4vw, 4.2rem); letter-spacing: 0.02em; color: #f4ffdd;
+    text-shadow: 4px 0 0 var(--leaf-dark), -4px 0 0 var(--leaf-dark), 0 4px 0 var(--leaf-dark), 0 -4px 0 var(--leaf-dark),
+      3px 3px 0 var(--leaf-dark), -3px 3px 0 var(--leaf-dark), 3px -3px 0 var(--leaf-dark), -3px -3px 0 var(--leaf-dark),
+      2px 4px 0 var(--leaf-dark), -2px 4px 0 var(--leaf-dark), 4px 2px 0 var(--leaf-dark), -4px 2px 0 var(--leaf-dark),
+      0 0 22px var(--glow), 0 10px 16px rgba(20, 60, 0, 0.35); }
+  .logo .sub { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 18px 6px 12px; border-radius: 999px; background: var(--leaf-dark); color: #f4ffdd; font-weight: 800; font-size: clamp(1rem, 2.8vw, 1.3rem); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18); }
+  .logo .sub .paw { fill: var(--glow); }
+  .tagline { display: inline-block; margin: 18px 0 0; padding: 8px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.9); color: var(--leaf-dark); font-weight: 700; box-shadow: 0 6px 16px rgba(20, 60, 0, 0.12); }
+  .soon { display: inline-block; margin-top: 12px; padding: 4px 14px; border-radius: 999px; background: var(--gold); color: #3a2900; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 rgba(90, 60, 0, 0.35); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .features li { padding: 16px 18px; border-radius: 18px; background: var(--leaf-light); border: 1px solid #d8efbd; }
+  .features b { display: block; margin-bottom: 4px; color: var(--leaf-dark); font-size: 1.05rem; }
+  .more { display: inline-block; margin-top: 10px; font-weight: 800; text-decoration: none; }
+  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) {
+    .hero .char { height: 52%; right: 70px; }
+    .hero .fire { height: 22%; right: 6px; }
+    .hero .text { max-width: 68%; }
+    .hero .inner { padding-bottom: 120px; }
+  }
+  @media (max-width: 460px) {
+    .hero .text { max-width: 100%; }
+    .hero .char { height: 40%; right: 64px; }
+    .hero .fire { height: 17%; right: 4px; }
+    .hero .inner { padding-bottom: 210px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="cloud c1" src="/assets/neko/cloud1.webp" alt="">
+  <img class="cloud c2" src="/assets/neko/cloud2.webp" alt="">
+  <img class="meadow" src="/assets/neko/meadow.webp" alt="">
+  <img class="char" src="/assets/neko/sd-character.webp" alt="ニャン闘家">
+  <img class="fire" src="/assets/neko/sd-fire.webp" alt="火の精霊">
+  <div class="inner">
+    <div class="text">
+      <h1 class="logo">
+        <span class="main">ニャン闘家の<br>育て方</span>
+        <span class="sub"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="15" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="38" cy="16" rx="6" ry="8"/><ellipse cx="49" cy="26" rx="6" ry="8"/></svg>放置系RPG</span>
+      </h1>
+      <p class="tagline">ネコの武闘家を育てる、かわいくて爽快な放置系RPG！</p>
+      <div><span class="soon">日本サーバー オープン準備中</span></div>
+      <nav class="cta">
+        <a class="btn primary" href="/notice/jp/">お知らせ</a>
+        <a class="btn" href="/coupon/?lang=ja">シリアルコード</a>
+        <a class="btn" href="mailto:support@tailwindsstudio.com">お問い合わせ</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="15" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="38" cy="16" rx="6" ry="8"/><ellipse cx="49" cy="26" rx="6" ry="8"/></svg>お知らせ</h2>
+    <ul class="posts" id="news"><li class="empty">まだお知らせはありません。</li></ul>
+    <a class="more" href="/notice/jp/">お知らせ一覧へ →</a>
+  </section>
+
+  <section class="card">
+    <h2><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="15" cy="26" rx="6" ry="8"/><ellipse cx="26" cy="16" rx="6" ry="8"/><ellipse cx="38" cy="16" rx="6" ry="8"/><ellipse cx="49" cy="26" rx="6" ry="8"/></svg>ゲーム紹介</h2>
+    <ul class="features">
+      <li><b>放置でどんどん強く</b>ゲームを閉じている間も戦い続け、戻ってくると報酬が届いています。</li>
+      <li><b>装備・スキル・精霊</b>ガチャで装備とスキルを集めて、精霊と一緒にボスに挑もう。</li>
+      <li><b>ランキングとチャット</b>日本サーバーのプレイヤー同士で順位を競い、チャットで交流できます。</li>
+      <li><b>季節のイベント</b>イベントで限定のコスチュームやプロフィールを手に入れよう。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site">
+  <a href="/notice/jp/">お知らせ</a>·<a href="/coupon/?lang=ja">シリアルコード</a>·<a href="mailto:support@tailwindsstudio.com">お問い合わせ</a>·<a href="/NekoFighterIdle-Privacy/">プライバシーポリシー（韓国語）</a>
+  <div style="margin-top:8px">© TailWindsStudio</div>
+</footer>
+<script>
+  // The newest three posts of the Japanese board (written by the notice maker into posts.json).
+  fetch("/notice/jp/posts.json", { cache: "no-cache" })
+    .then((response) => (response.ok ? response.json() : []))
+    .then((list) => {
+      const posts = (Array.isArray(list) ? list : []).filter((p) => p && p.id && p.title)
+        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).slice(0, 3);
+      if (!posts.length) return;
+      const ul = document.getElementById("news");
+      ul.textContent = "";
+      for (const post of posts) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "/notice/jp/" + encodeURIComponent(post.id) + ".html";
+        const t = document.createElement("span"); t.className = "t"; t.textContent = post.title;
+        const d = document.createElement("span"); d.className = "d";
+        const when = new Date(post.date);
+        d.textContent = isNaN(when) ? "" : when.toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" });
+        a.append(t, d); li.append(a); ul.append(li);
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
