@@ -263,5 +263,14 @@
     }
   });
 </script>
+<script>
+  // The privacy link follows the page language (Japanese policy since 2026-12-02); the main script sets the label.
+  (function () {
+    var link = document.querySelector('[data-t="privacy"]');
+    function update() { link.href = document.documentElement.lang === "ja" ? "https://tailwindsstudio.com/NekoFighterIdle-Privacy/ja/" : "https://tailwindsstudio.com/NekoFighterIdle-Privacy/"; }
+    update();
+    new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  })();
+</script>
 </body>
 </html>
