@@ -12,7 +12,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/assets/neko/site.css">
 <style>
-  .hero { position: relative; overflow: hidden; height: clamp(540px, 42vw, 720px); background: var(--sky) url(/assets/neko/hero.webp) center 62% / cover no-repeat; }
+  .hero { position: relative; overflow: hidden; height: clamp(540px, 42vw, 720px); background: var(--sky) url(/assets/neko/hero-sky.webp) center 62% / cover no-repeat; }
+  /* Layers: sky (background) < clouds < meadow (.ground, same canvas and placement as the sky) < character and text (.inner). */
+  .hero .clouds { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .hero .clouds img { position: absolute; left: -40%; animation: cloud-drift linear infinite; }
+  .hero .clouds .c1 { top: 9%; height: 26%; animation-duration: 95s; animation-delay: -30s; }
+  .hero .clouds .c2 { top: 19%; height: 21%; animation-duration: 130s; animation-delay: -95s; }
+  .hero .ground { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url(/assets/neko/hero-meadow.webp) center 62% / cover no-repeat; }
+  .hero .inner { z-index: 2; }
   .hero .inner { position: relative; height: 100%; width: min(960px, calc(100% - 24px)); margin: 0 auto; }
   .hero .text { position: relative; z-index: 3; max-width: 500px; padding-top: clamp(36px, 5.5vw, 84px); }
   .hero .char { position: absolute; right: 96px; bottom: 5%; height: 76%; z-index: 2; filter: drop-shadow(0 12px 16px rgba(20, 50, 10, 0.2)); }
@@ -35,6 +42,7 @@
   @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .hero { height: auto; background-position: 50% 100%; }
+    .hero .ground { background-position: 50% 100%; }
     .hero .text { max-width: 100%; padding-bottom: 300px; }
     .hero .char { height: 270px; right: 64px; bottom: 18px; }
     .hero .fire { height: 108px; right: 0; bottom: 16px; }
@@ -43,6 +51,8 @@
 </head>
 <body>
 <header class="hero">
+  <div class="clouds"><img class="c1" src="/assets/neko/cloud1.webp" alt=""><img class="c2" src="/assets/neko/cloud2.webp" alt=""></div>
+  <div class="ground"></div>
   <div class="inner">
     <img class="char" src="/assets/neko/sd-character.webp" alt="ニャン闘家">
     <img class="fire" src="/assets/neko/sd-fire.webp" alt="火の精霊">
