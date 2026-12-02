@@ -12,17 +12,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/assets/neko/site.css">
 <style>
-  .hero { position: relative; overflow: hidden; min-height: clamp(460px, 58vw, 640px); background: var(--sky) url(/assets/neko/sky.webp) center top / cover no-repeat; }
-  .hero .cloud { position: absolute; pointer-events: none; animation: drift 70s linear infinite; }
-  .hero .cloud.c1 { width: min(46vw, 520px); top: 4%; left: -8%; }
-  .hero .cloud.c2 { width: min(40vw, 440px); top: 16%; left: 48%; animation-duration: 95s; animation-delay: -40s; }
-  .hero .meadow { position: absolute; left: 50%; bottom: 0; width: max(100%, 1100px); transform: translateX(-50%); pointer-events: none; }
-  .hero .char { position: absolute; right: max(150px, calc(50% - 420px)); bottom: 3%; height: min(80%, 500px); z-index: 2; filter: drop-shadow(0 14px 18px rgba(20, 50, 10, 0.22)); animation: float 2.6s ease-in-out infinite; }
-  .hero .fire { position: absolute; right: max(20px, calc(50% - 560px)); bottom: 2%; height: min(32%, 200px); z-index: 2; filter: drop-shadow(0 10px 12px rgba(120, 50, 0, 0.22)); animation: hop 1.6s ease-in-out infinite; }
-  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-16px) scale(0.97, 1.03); } 80% { transform: translateY(0) scale(1.04, 0.96); } }
-  @media (prefers-reduced-motion: reduce) { .hero .fire { animation: none; } }
-  .hero .inner { position: relative; z-index: 3; width: min(1040px, calc(100% - 28px)); margin: 0 auto; padding: clamp(30px, 7vw, 86px) 0 150px; }
-  .hero .text { max-width: 560px; }
+  .hero { position: relative; overflow: hidden; height: clamp(540px, 42vw, 720px); background: var(--sky) url(/assets/neko/hero.webp) center 62% / cover no-repeat; }
+  .hero .inner { position: relative; height: 100%; width: min(960px, calc(100% - 24px)); margin: 0 auto; }
+  .hero .text { position: relative; z-index: 3; max-width: 500px; padding-top: clamp(36px, 5.5vw, 84px); }
+  .hero .char { position: absolute; right: 96px; bottom: 5%; height: 76%; z-index: 2; filter: drop-shadow(0 12px 16px rgba(20, 50, 10, 0.2)); }
+  .hero .fire { position: absolute; right: 0; bottom: 4%; height: 27%; z-index: 2; filter: drop-shadow(0 8px 10px rgba(120, 50, 0, 0.2)); }
   .logo { margin: 0; line-height: 1.12; }
   .logo .main { display: block; font-weight: 800; font-size: clamp(2.2rem, 7.4vw, 4.2rem); letter-spacing: 0.02em; color: #f4ffdd;
     text-shadow: 4px 0 0 var(--leaf-dark), -4px 0 0 var(--leaf-dark), 0 4px 0 var(--leaf-dark), 0 -4px 0 var(--leaf-dark),
@@ -39,28 +33,19 @@
   .features b { display: block; margin-bottom: 4px; color: var(--leaf-dark); font-size: 1.05rem; }
   .more { display: inline-block; margin-top: 10px; font-weight: 800; text-decoration: none; }
   @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
-  @media (max-width: 720px) {
-    .hero .char { height: 52%; right: 70px; }
-    .hero .fire { height: 22%; right: 6px; }
-    .hero .text { max-width: 68%; }
-    .hero .inner { padding-bottom: 120px; }
-  }
-  @media (max-width: 460px) {
-    .hero .text { max-width: 100%; }
-    .hero .char { height: 40%; right: 64px; }
-    .hero .fire { height: 17%; right: 4px; }
-    .hero .inner { padding-bottom: 210px; }
+  @media (max-width: 760px) {
+    .hero { height: auto; background-position: 50% 100%; }
+    .hero .text { max-width: 100%; padding-bottom: 300px; }
+    .hero .char { height: 270px; right: 64px; bottom: 18px; }
+    .hero .fire { height: 108px; right: 0; bottom: 16px; }
   }
 </style>
 </head>
 <body>
 <header class="hero">
-  <img class="cloud c1" src="/assets/neko/cloud1.webp" alt="">
-  <img class="cloud c2" src="/assets/neko/cloud2.webp" alt="">
-  <img class="meadow" src="/assets/neko/meadow.webp" alt="">
-  <img class="char" src="/assets/neko/sd-character.webp" alt="ニャン闘家">
-  <img class="fire" src="/assets/neko/sd-fire.webp" alt="火の精霊">
   <div class="inner">
+    <img class="char" src="/assets/neko/sd-character.webp" alt="ニャン闘家">
+    <img class="fire" src="/assets/neko/sd-fire.webp" alt="火の精霊">
     <div class="text">
       <h1 class="logo">
         <span class="main">ニャン闘家の<br>育て方</span>
