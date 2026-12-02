@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쿠폰 입력 | 냥투가 키우기</title>
-<meta name="description" content="냥투가 키우기 쿠폰 입력 페이지. 게임의 UID와 쿠폰 번호를 넣으면 보상이 게임 우편함으로 지급됩니다.">
+<meta name="description" content="냥투가 키우기 쿠폰 입력 페이지. 게임의 UID와 쿠폰 번호를 넣으면 보상이 게임 우편함으로 지급됩니다. ニャン闘家の育て方のシリアルコード入力ページ。">
 <style>
   :root {
     color-scheme: light;
@@ -71,92 +71,192 @@
   .result a { color: inherit; font-weight: 700; }
   .note { margin-top: 28px; padding: 16px 18px; background: var(--accent-soft); border-radius: 12px; font-size: 0.95rem; }
   .note ul { margin: 0; padding-left: 1.2rem; }
+  .lang { float: right; margin-top: 4px; font-size: 0.95rem; }
+  .lang a { color: var(--accent); font-weight: 700; text-decoration: none; }
   footer { margin-top: 24px; font-size: 0.9rem; color: var(--muted); }
   footer a { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <h1>쿠폰 입력</h1>
-  <p class="meta">냥투가 키우기</p>
+  <div class="lang"><a id="lang-switch" href="?lang=ja">日本語</a></div>
+  <h1 data-t="heading">쿠폰 입력</h1>
+  <p class="meta" data-t="game">냥투가 키우기</p>
 
   <ol>
-    <li>게임에서 <b>옵션 → UID 복사</b>를 누릅니다.</li>
-    <li>아래에 UID와 쿠폰 번호를 넣고 <b>쿠폰 사용</b>을 누릅니다.</li>
-    <li>보상은 게임 <b>우편함</b>으로 지급됩니다.</li>
+    <li data-t="step1">게임에서 <b>옵션 → UID 복사</b>를 누릅니다.</li>
+    <li data-t="step2">아래에 UID와 쿠폰 번호를 넣고 <b>쿠폰 사용</b>을 누릅니다.</li>
+    <li data-t="step3">보상은 게임 <b>우편함</b>으로 지급됩니다.</li>
   </ol>
 
   <form id="coupon-form" novalidate>
     <label for="uid">UID</label>
     <input id="uid" name="uid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"
-           placeholder="옵션의 UID 복사로 복사한 값">
-    <label for="code">쿠폰 번호</label>
+           data-t-placeholder="uidHint" placeholder="옵션의 UID 복사로 복사한 값">
+    <label for="code" data-t="codeLabel">쿠폰 번호</label>
     <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"
-           placeholder="쿠폰 번호">
-    <button id="submit" type="submit">쿠폰 사용</button>
+           data-t-placeholder="codeLabel" placeholder="쿠폰 번호">
+    <button id="submit" type="submit" data-t="submit">쿠폰 사용</button>
   </form>
   <div id="result" class="result" role="status" aria-live="polite"></div>
 
   <div class="note">
     <ul>
-      <li>우편함에 보상이 보이지 않으면 우편함을 닫았다가 다시 열어 주세요. 지급까지 시간이 조금 걸릴 수 있습니다.</li>
-      <li>쿠폰 사용에 성공한 UID는 이 브라우저에 기억되어 다음부터는 쿠폰 번호만 넣으면 됩니다.</li>
+      <li data-t="note1">우편함에 보상이 보이지 않으면 우편함을 닫았다가 다시 열어 주세요. 지급까지 시간이 조금 걸릴 수 있습니다.</li>
+      <li data-t="note2">쿠폰 사용에 성공한 UID는 이 브라우저에 기억되어 다음부터는 쿠폰 번호만 넣으면 됩니다.</li>
+      <li data-t="note3">한국 서버와 일본 서버의 UID를 모두 쓸 수 있습니다. 서버는 자동으로 찾습니다.</li>
     </ul>
   </div>
 
   <footer>
     <a href="https://tailwindsstudio.com/">TailWindsStudio</a> ·
-    <a href="https://tailwindsstudio.com/NekoFighterIdle-Privacy/">개인정보처리방침</a>
+    <a href="https://tailwindsstudio.com/NekoFighterIdle-Privacy/" data-t="privacy">개인정보처리방침</a>
   </footer>
 </main>
 <script>
-  // BACKND web coupon (console > 쿠폰 > 웹 쿠폰 설정). This page sends the same request as the page BACKND hosts
-  // (HOSTED_PAGE below): BACKND checks the UID and the code, answers with the player message, and sends the reward
-  // as coupon mail. If BACKND changes that request, press 적용 in the console again and copy the new values here.
+  // BACKND web coupon (console > 쿠폰 > 웹 쿠폰 설정), one per server: each server is its own BACKND project, so
+  // each has its own client_app_id. This page sends the same request as the pages BACKND hosts (HOSTED below):
+  // BACKND checks the UID and the code, answers with the player message, and sends the reward as coupon mail.
+  // A UID belongs to one server. A server that does not know the UID answers 500 (checked 2026-12-02 on both) or
+  // "유저 정보를 확인할 수 없습니다", so the page tries the next server; any other answer is that server's verdict.
+  // If BACKND changes the request, press 적용 in each console again and copy the new values here.
   const API_URL = "https://50librtl78.execute-api.ap-northeast-2.amazonaws.com/webCoupon";
-  const CLIENT_APP_ID = "1ea3f14d34e89530ea88b3245bc82dc17d5f52ce1554049f19fce9219a847cfce18bb8891f98fa94e732ebb9a3ec8c8865c5513c1dd100aec5095ba6ea82fcbf113e6d2a246e811fed917940";
-  const HOSTED_PAGE = "https://storage.thebackend.io/" + CLIENT_APP_ID + "/coupon.html?lng=ko";
+  const SERVERS = [
+    { key: "kr", appId: "1ea3f14d34e89530ea88b3245bc82dc17d5f52ce1554049f19fce9219a847cfce18bb8891f98fa94e732ebb9a3ec8c8865c5513c1dd100aec5095ba6ea82fcbf113e6d2a246e811fed917940", name: { ko: "한국 서버", ja: "韓国サーバー" } },
+    { key: "jp", appId: "1ea3f14d34e89530ea88b3245bc82dc17d5f52ce1554049f19fce9219a847cfce18bb889489efd95b060bdb9a3ebd18a3ac5513c1e8600af98095ba6e982f0be48306f79233c871fe49a7141d0", name: { ko: "일본 서버", ja: "日本サーバー" } },
+  ];
+  const HOSTED = (server) => "https://storage.thebackend.io/" + server.appId + "/coupon.html?lng=ko";
   const UID_STORAGE_KEY = "nekoCouponUid";
+  const SERVER_STORAGE_KEY = "nekoCouponServer";
+  const LANG_STORAGE_KEY = "nekoCouponLang";
+
+  const TEXT = {
+    ko: {
+      title: "쿠폰 입력 | 냥투가 키우기",
+      heading: "쿠폰 입력",
+      game: "냥투가 키우기",
+      step1: "게임에서 <b>옵션 → UID 복사</b>를 누릅니다.",
+      step2: "아래에 UID와 쿠폰 번호를 넣고 <b>쿠폰 사용</b>을 누릅니다.",
+      step3: "보상은 게임 <b>우편함</b>으로 지급됩니다.",
+      uidHint: "옵션의 UID 복사로 복사한 값",
+      codeLabel: "쿠폰 번호",
+      submit: "쿠폰 사용",
+      note1: "우편함에 보상이 보이지 않으면 우편함을 닫았다가 다시 열어 주세요. 지급까지 시간이 조금 걸릴 수 있습니다.",
+      note2: "쿠폰 사용에 성공한 UID는 이 브라우저에 기억되어 다음부터는 쿠폰 번호만 넣으면 됩니다.",
+      note3: "한국 서버와 일본 서버의 UID를 모두 쓸 수 있습니다. 서버는 자동으로 찾습니다.",
+      privacy: "개인정보처리방침",
+      switchLabel: "日本語",
+      needUid: "UID를 입력해 주세요.\n게임의 옵션 → UID 복사로 복사한 값을 붙여 넣어 주세요.",
+      needCode: "쿠폰 번호를 입력해 주세요.",
+      checking: "확인하는 중입니다.",
+      success: (server) => "쿠폰을 사용했습니다. (" + server + ")\n보상은 게임 우편함으로 지급됩니다.",
+      notFound: "UID를 찾지 못했습니다.\n게임의 옵션 → UID 복사로 복사한 값인지 확인해 주세요.\n계속 안 되면 잠시 후 다시 시도해 주세요.",
+      unreachableBefore: "쿠폰 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.\n계속 안 되면 ",
+      unreachableLink: "이 페이지",
+      unreachableAfter: "에서 입력해 주세요.",
+    },
+    ja: {
+      title: "シリアルコード入力 | ニャン闘家の育て方",
+      heading: "シリアルコード入力",
+      game: "ニャン闘家の育て方 : 放置系RPG",
+      step1: "ゲームの<b>設定 → UIDをコピー</b>をタップします。",
+      step2: "下にUIDとシリアルコードを入力し、<b>交換する</b>をタップします。",
+      step3: "報酬はゲーム内の<b>メール</b>に届きます。",
+      uidHint: "設定の「UIDをコピー」でコピーした値",
+      codeLabel: "シリアルコード",
+      submit: "交換する",
+      note1: "メールに報酬が見当たらない場合は、メールを閉じてからもう一度開いてください。届くまで少し時間がかかることがあります。",
+      note2: "交換に成功したUIDはこのブラウザに保存され、次回からはシリアルコードを入力するだけで交換できます。",
+      note3: "韓国サーバーと日本サーバーのどちらのUIDでも使えます。サーバーは自動で判別します。",
+      privacy: "プライバシーポリシー",
+      switchLabel: "한국어",
+      needUid: "UIDを入力してください。\nゲームの設定 →「UIDをコピー」でコピーした値を貼り付けてください。",
+      needCode: "シリアルコードを入力してください。",
+      checking: "確認しています。",
+      success: (server) => "シリアルコードを交換しました。（" + server + "）\n報酬はゲーム内のメールに届きます。",
+      notFound: "UIDが見つかりません。\nゲームの設定 →「UIDをコピー」でコピーした値か確認してください。\n解決しない場合は、しばらくしてからもう一度お試しください。",
+      unreachableBefore: "サーバーに接続できませんでした。しばらくしてからもう一度お試しください。\n解決しない場合は",
+      unreachableLink: "こちらのページ",
+      unreachableAfter: "から入力してください。",
+    },
+  };
+  // BACKND answers in Korean; the Japanese page shows these instead (matched by the start of the message).
+  const BACKND_JA = [
+    ["게임을 찾을 수 없습니다", "ゲームが見つかりません。"],
+    ["이미 사용된 쿠폰 코드입니다", "このシリアルコードはすでに使用されています。"],
+    ["이미 사용된 쿠폰입니다", "このシリアルコードはすでに使用されています。"],
+    ["중복으로 수령할 수 없는 쿠폰입니다", "このシリアルコードは一度しか受け取れません。"],
+    ["존재하지 않는 쿠폰코드입니다", "存在しないシリアルコードです。もう一度ご確認ください。"],
+  ];
+  const UNKNOWN_USER = "유저 정보를 확인할 수 없습니다";
 
   const form = document.getElementById("coupon-form");
   const uidInput = document.getElementById("uid");
   const codeInput = document.getElementById("code");
   const submitButton = document.getElementById("submit");
   const result = document.getElementById("result");
+  const langSwitch = document.getElementById("lang-switch");
+
+  function readStored(key) {
+    try { return (localStorage.getItem(key) || "").trim(); } catch (error) { return ""; }
+  }
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (error) { /* private browsing: nothing is remembered */ }
+  }
+
+  // ?lang=ja or ?lang=ko wins, then the last choice, then the browser language.
+  const params = new URLSearchParams(location.search);
+  let lang = params.get("lang") || readStored(LANG_STORAGE_KEY) ||
+    ((navigator.language || "").toLowerCase().startsWith("ja") ? "ja" : "ko");
+  if (!TEXT[lang]) lang = "ko";
+
+  function applyLanguage() {
+    const t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t[el.dataset.t]; });
+    document.querySelectorAll("[data-t-placeholder]").forEach((el) => { el.placeholder = t[el.dataset.tPlaceholder]; });
+    langSwitch.textContent = t.switchLabel;
+    langSwitch.href = "?lang=" + (lang === "ja" ? "ko" : "ja");
+  }
+  langSwitch.addEventListener("click", (event) => {
+    event.preventDefault();
+    lang = lang === "ja" ? "ko" : "ja";
+    store(LANG_STORAGE_KEY, lang);
+    result.className = "result";
+    applyLanguage();
+  });
+  applyLanguage();
 
   function show(kind, message) {
     result.className = "result " + kind;
     result.textContent = message;
   }
-
+  function translate(message) {
+    if (lang !== "ja") return message;
+    const hit = BACKND_JA.find(([ko]) => message.startsWith(ko));
+    return hit ? hit[1] : message;
+  }
   // BACKND's own page as a fallback when this page cannot reach the coupon server.
-  function showUnreachable(uid) {
+  function showUnreachable(server, uid) {
+    const t = TEXT[lang];
     result.className = "result error";
-    result.textContent = "쿠폰 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.\n계속 안 되면 ";
+    result.textContent = t.unreachableBefore;
     const link = document.createElement("a");
-    link.href = HOSTED_PAGE + "&uid=" + encodeURIComponent(uid);
-    link.textContent = "이 페이지";
+    link.href = HOSTED(server) + "&uid=" + encodeURIComponent(uid);
+    link.textContent = t.unreachableLink;
     result.appendChild(link);
-    result.appendChild(document.createTextNode("에서 입력해 주세요."));
+    result.appendChild(document.createTextNode(t.unreachableAfter));
   }
 
-  // The UID of the last successful use stays in this browser, so the next coupon needs only its code.
-  function readSavedUid() {
-    try {
-      return (localStorage.getItem(UID_STORAGE_KEY) || "").trim();
-    } catch (error) {
-      return "";
-    }
-  }
-  function saveUid(uid) {
-    try {
-      localStorage.setItem(UID_STORAGE_KEY, uid);
-    } catch (error) {
-      // Private browsing or blocked storage: the player types the UID again next time.
-    }
+  // The server that answered for this UID last time goes first, then the page language's server.
+  function serverOrder(uid) {
+    const remembered = readStored(UID_STORAGE_KEY) === uid ? readStored(SERVER_STORAGE_KEY) : "";
+    const preferred = remembered || (lang === "ja" ? "jp" : "kr");
+    return [...SERVERS].sort((a, b) => (a.key === preferred ? -1 : 0) - (b.key === preferred ? -1 : 0));
   }
 
-  const startUid = (new URLSearchParams(location.search).get("uid") || "").trim() || readSavedUid();
+  const startUid = (params.get("uid") || "").trim() || readStored(UID_STORAGE_KEY);
   if (startUid) {
     uidInput.value = startUid;
     codeInput.focus();
@@ -164,50 +264,49 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const t = TEXT[lang];
     const uid = uidInput.value.trim();
     const code = codeInput.value.trim();
-    if (!uid) {
-      show("error", "UID를 입력해 주세요.\n게임의 옵션 → UID 복사로 복사한 값을 붙여 넣어 주세요.");
-      return;
-    }
-    if (!code) {
-      show("error", "쿠폰 번호를 입력해 주세요.");
-      return;
-    }
+    if (!uid) { show("error", t.needUid); return; }
+    if (!code) { show("error", t.needCode); return; }
 
     submitButton.disabled = true;
-    show("ok", "확인하는 중입니다.");
+    show("ok", t.checking);
+    let unreachable = null;
     try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        cache: "no-cache",
-        headers: {
-          client_app_id: CLIENT_APP_ID,
-          couponnumber: encodeURI(code),
-          gamerindate: encodeURI(uid),
-        },
-      });
-      if (response.ok) {
-        show("ok", "쿠폰을 사용했습니다.\n보상은 게임 우편함으로 지급됩니다.");
-        saveUid(uid);
-        codeInput.value = "";
-        codeInput.focus();
-        return;
+      for (const server of serverOrder(uid)) {
+        let response;
+        try {
+          response = await fetch(API_URL, {
+            method: "POST",
+            cache: "no-cache",
+            headers: { client_app_id: server.appId, couponnumber: encodeURI(code), gamerindate: encodeURI(uid) },
+          });
+        } catch (error) {
+          unreachable = unreachable || server;
+          continue;
+        }
+        if (response.ok) {
+          show("ok", t.success(server.name[lang]));
+          store(UID_STORAGE_KEY, uid);
+          store(SERVER_STORAGE_KEY, server.key);
+          codeInput.value = "";
+          codeInput.focus();
+          return;
+        }
+        let message = "";
+        try { message = (await response.json()).message || ""; } catch (error) { message = ""; }
+        if (response.status === 500 || message.startsWith(UNKNOWN_USER)) continue;
+        if (message) {
+          show("error", translate(message));
+          store(UID_STORAGE_KEY, uid);
+          store(SERVER_STORAGE_KEY, server.key);
+          return;
+        }
+        unreachable = unreachable || server;
       }
-
-      let message = "";
-      try {
-        message = (await response.json()).message || "";
-      } catch (error) {
-        message = "";
-      }
-      if (message) {
-        show("error", message);
-      } else {
-        showUnreachable(uid);
-      }
-    } catch (error) {
-      showUnreachable(uid);
+      if (unreachable) showUnreachable(unreachable, uid);
+      else show("error", t.notFound);
     } finally {
       submitButton.disabled = false;
     }
